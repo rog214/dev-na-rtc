@@ -1,66 +1,110 @@
 <div class="prose-page">
 
   <div class="page-heading">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Leis Complementares na Prática</h2>
-    <p class="text-gray-500 dark:text-slate-400">
-      O que a regulamentação aprovada exige das aplicações, como cronograma estruturado, Split Payment obrigatório, regimes de alíquotas reduzidas e operacionalização do cashback.
+    <span class="section-label text-teal-700 dark:text-teal-400">06 · Base Legal &amp; Cronograma</span>
+    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mb-1">Leis Complementares na Prática</h2>
+    <p class="text-stone-500 dark:text-slate-400">
+      O que a EC 132/2023, a LC 214/2025 e a LC 227/2025 (CG-IBS) exigem das aplicações: ano-teste de 2026, cronograma até 2033, Split Payment gradual, reduções e cashback.
     </p>
   </div>
 
-  <section class="space-y-5">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Cronograma: a natureza experimental das alíquotas de 2026</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A regulamentação geral estabelece o ano de 2026 como uma fase de testes de arrecadação homologatória, na qual taxas simbólicas do novo imposto coexistem com a cobrança integral dos tributos legados.
-    </p>
-
-    <div class="flex gap-4">
-      <div class="flex-1 bg-yellow-50 dark:bg-yellow-950/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-900/40">
-        <p class="text-xs text-yellow-600 dark:text-yellow-400 font-mono uppercase tracking-wider mb-1">Federal Sandbox</p>
-        <p class="text-2xl font-bold text-yellow-800 dark:text-yellow-200">0,9% <span class="text-sm font-normal text-yellow-600 dark:text-yellow-400">CBS</span></p>
+  <section class="space-y-4">
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Os 3 Marcos Legais que Todo Dev Precisa Conhecer</h3>
+    <div class="grid sm:grid-cols-3 gap-3 text-sm">
+      <div class="p-4 rounded-xl bg-white dark:bg-[#12161b] border border-stone-200 dark:border-slate-800 space-y-1">
+        <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">EC 132/2023</span>
+        <p class="font-display font-semibold text-stone-900 dark:text-white">Emenda Constitucional</p>
+        <p class="text-stone-600 dark:text-slate-400 text-xs leading-relaxed">Criou o IVA Dual (IBS + CBS), o Imposto Seletivo (IS) e o princípio do destino.</p>
       </div>
-      <div class="flex-1 bg-emerald-50 dark:bg-emerald-950/20 rounded-xl p-4 border border-emerald-200 dark:border-emerald-900/40">
-        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-mono uppercase tracking-wider mb-1">Regional Sandbox</p>
-        <p class="text-2xl font-bold text-emerald-800 dark:text-emerald-200">0,1% <span class="text-sm font-normal text-emerald-600 dark:text-emerald-400">IBS</span></p>
+      <div class="p-4 rounded-xl bg-white dark:bg-[#12161b] border border-stone-200 dark:border-slate-800 space-y-1">
+        <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">LC 214/2025</span>
+        <p class="font-display font-semibold text-stone-900 dark:text-white">Regulamentação Geral</p>
+        <p class="text-stone-600 dark:text-slate-400 text-xs leading-relaxed">Define regras de cálculo, alíquotas de teste, Split Payment, reduções e cashback.</p>
       </div>
-    </div>
-
-    <div class="callout-blue">
-      As alíquotas definitivas de referência, projetadas na casa de 26,5% somadas, serão oficializadas por Resolução do Senado Federal após as manifestações do Comitê Gestor do IBS e da Receita Federal.
-    </div>
-
-    <div class="border border-gray-200 dark:border-slate-800 rounded-xl p-4">
-      <p class="font-medium text-gray-900 dark:text-white text-sm mb-1">Aviso arquitetural: evite fixar alíquotas diretamente no código</p>
-      <p class="text-sm text-gray-600 dark:text-slate-400">
-        Os percentuais do IVA serão elevados gradativamente de 2027 a 2032 ao mesmo tempo em que a carga dos tributos anteriores é reduzida. O motor fiscal deve ler os valores vigentes de forma dinâmica, utilizando a data de emissão como índice de consulta temporal.
-      </p>
+      <div class="p-4 rounded-xl bg-white dark:bg-[#12161b] border border-stone-200 dark:border-slate-800 space-y-1">
+        <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">LC 227/2025</span>
+        <p class="font-display font-semibold text-stone-900 dark:text-white">Comitê Gestor (CG-IBS)</p>
+        <p class="text-stone-600 dark:text-slate-400 text-xs leading-relaxed">Estrutura o CG-IBS, a administração unificada do IBS e o processo administrativo.</p>
+      </div>
     </div>
   </section>
 
   <section class="space-y-5">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Split Payment: as exigências do modelo de liquidação</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A nova legislação exige que o acerto dos impostos ocorra diretamente na liquidação financeira do pagamento eletrônico. A aplicação e o ponto de venda devem repassar as chaves e valores dos tributos nas transações para permitir que o intermediador financeiro faça a retenção automática do IBS e da CBS.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">2026: O Ano-Teste Operacional</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      A LC 214/2025 define 2026 como um ano de <strong class="text-stone-900 dark:text-white">testes operacionais e adaptação tecnológica</strong>: as alíquotas simbólicas coexistem com a cobrança integral dos tributos legados, mas há <strong class="text-stone-900 dark:text-white">dispensa de recolhimento efetivo</strong> para contribuintes do regime regular que cumprirem as obrigações acessórias (destaque correto nos DF-es).
     </p>
 
-    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex-1 bg-amber-50/80 dark:bg-amber-950/20 rounded-xl p-4 border border-amber-200 dark:border-amber-900/40">
+        <p class="text-xs text-amber-700 dark:text-amber-400 font-mono uppercase tracking-wider mb-1">Tributo Federal (2026)</p>
+        <p class="text-2xl font-display font-bold text-amber-900 dark:text-amber-200">0,9% <span class="text-sm font-normal text-amber-700 dark:text-amber-400">CBS</span></p>
+      </div>
+      <div class="flex-1 bg-teal-50/80 dark:bg-teal-950/25 rounded-xl p-4 border border-teal-200 dark:border-teal-900/40">
+        <p class="text-xs text-teal-700 dark:text-teal-400 font-mono uppercase tracking-wider mb-1">Tributo Subnacional (2026)</p>
+        <p class="text-2xl font-display font-bold text-teal-900 dark:text-teal-200">0,1% <span class="text-sm font-normal text-teal-700 dark:text-teal-400">IBS</span></p>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#12161b]">
       <table class="min-w-full text-sm">
-        <thead class="bg-gray-50 dark:bg-slate-900/80">
+        <thead class="bg-stone-50 dark:bg-slate-900/80 border-b border-stone-200 dark:border-slate-800">
           <tr>
-            <th class="text-left px-4 py-3 font-semibold text-gray-700 dark:text-slate-300 text-xs uppercase tracking-wider">Ator</th>
-            <th class="text-left px-4 py-3 font-semibold text-gray-700 dark:text-slate-300 text-xs uppercase tracking-wider">Responsabilidade</th>
-            <th class="text-left px-4 py-3 font-semibold text-gray-700 dark:text-slate-300 text-xs uppercase tracking-wider">Penalidade</th>
+            <th class="text-left px-4 py-3 font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-slate-400">Período</th>
+            <th class="text-left px-4 py-3 font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-slate-400">Marco da Transição</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-stone-200/80 dark:divide-slate-800">
           <tr>
-            <td class="px-4 py-3.5 font-medium text-gray-900 dark:text-white whitespace-nowrap">Sistemas de faturamento</td>
-            <td class="px-4 py-3.5 text-gray-600 dark:text-slate-400">Mensurar os tributos devidos e enviar as chaves fiscais de validação com o detalhamento das retenções do IBS e CBS ao adquirente.</td>
-            <td class="px-4 py-3.5 text-red-600 dark:text-red-400 font-medium whitespace-nowrap">Notificação fiscal</td>
+            <td class="px-4 py-3 font-mono font-semibold text-teal-700 dark:text-teal-400 whitespace-nowrap">2026</td>
+            <td class="px-4 py-3 text-stone-600 dark:text-slate-300">Ano-teste (0,9% CBS + 0,1% IBS) com dispensa de recolhimento para quem cumprir obrigações acessórias.</td>
           </tr>
-          <tr class="bg-gray-50/50 dark:bg-slate-800/30">
-            <td class="px-4 py-3.5 font-medium text-gray-900 dark:text-white whitespace-nowrap">Banco e Adquirente</td>
-            <td class="px-4 py-3.5 text-gray-600 dark:text-slate-400">Verificar a existência e consistência das chaves fiscais antes de direcionar a fatia tributária às contas oficiais do Tesouro e do Comitê Gestor.</td>
-            <td class="px-4 py-3.5 text-red-600 dark:text-red-400 font-medium whitespace-nowrap">Arrecadação solidária</td>
+          <tr>
+            <td class="px-4 py-3 font-mono font-semibold text-teal-700 dark:text-teal-400 whitespace-nowrap">2027</td>
+            <td class="px-4 py-3 text-stone-600 dark:text-slate-300">CBS entra em alíquota cheia; extinção de PIS/COFINS; IPI zerado (exceto ZFM); início do Imposto Seletivo (IS).</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono font-semibold text-teal-700 dark:text-teal-400 whitespace-nowrap">2029–2032</td>
+            <td class="px-4 py-3 text-stone-600 dark:text-slate-300">Transição federativa gradual: ICMS e ISS caem 1/10 ao ano enquanto o IBS sobe na mesma proporção.</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono font-semibold text-teal-700 dark:text-teal-400 whitespace-nowrap">2033</td>
+            <td class="px-4 py-3 text-stone-600 dark:text-slate-300">Extinção definitiva de ICMS e ISS; IVA Dual (CBS + IBS) em regime pleno.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-blue">
+      <strong>Aviso arquitetural:</strong> nunca fixe alíquotas em código (<em>hardcode</em>). O motor fiscal deve consultar tabelas vigenciais indexadas pela <strong>data do fato gerador / emissão</strong> e pelo código <code class="text-xs font-mono">cClassTrib</code>.
+    </div>
+  </section>
+
+  <section class="space-y-5">
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Split Payment: implantação gradual</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      A LC 214/2025 prevê que o recolhimento segregado ocorra diretamente na liquidação financeira eletrônica, mas com <strong class="text-stone-900 dark:text-white">entrada progressiva</strong>: após homologação técnica com os Prestadores de Serviços de Pagamento (PSPs), a adoção inicia em etapas (começando por operações B2B) antes da abrangência plena no varejo.
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#12161b]">
+      <table class="min-w-full text-sm">
+        <thead class="bg-stone-50 dark:bg-slate-900/80 border-b border-stone-200 dark:border-slate-800">
+          <tr>
+            <th class="text-left px-4 py-3 font-semibold text-stone-600 dark:text-slate-300 text-xs uppercase tracking-wider">Ator</th>
+            <th class="text-left px-4 py-3 font-semibold text-stone-600 dark:text-slate-300 text-xs uppercase tracking-wider">Responsabilidade</th>
+            <th class="text-left px-4 py-3 font-semibold text-stone-600 dark:text-slate-300 text-xs uppercase tracking-wider">Risco / Efeito</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200/80 dark:divide-slate-800">
+          <tr>
+            <td class="px-4 py-3.5 font-medium text-stone-900 dark:text-white whitespace-nowrap">Sistemas de faturamento</td>
+            <td class="px-4 py-3.5 text-stone-600 dark:text-slate-400">Calcular IBS/CBS corretamente no DF-e e vincular a chave de acesso do documento à transação financeira.</td>
+            <td class="px-4 py-3.5 text-rose-600 dark:text-rose-400 font-medium whitespace-nowrap">Divergência / autuação</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3.5 font-medium text-stone-900 dark:text-white whitespace-nowrap">Bancos e PSPs</td>
+            <td class="px-4 py-3.5 text-stone-600 dark:text-slate-400">Consultar a plataforma de apuração pela chave do DF-e e segregar a parcela tributária ao Tesouro e ao CG-IBS.</td>
+            <td class="px-4 py-3.5 text-rose-600 dark:text-rose-400 font-medium whitespace-nowrap">Responsabilidade solidária</td>
           </tr>
         </tbody>
       </table>
@@ -68,19 +112,19 @@
   </section>
 
   <section class="space-y-5">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Regimes de redução: faixas de alíquotas de 30%, 60% e isenção total</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      IBS e CBS compartilham a mesma base de cálculo. Categorias prioritárias, como saúde e educação, recebem reduções de alíquota padronizadas nacionalmente, sem dependência de matrizes ou regulamentos por unidade federativa. O cadastro de produto identifica o regime do item através de mapeamento e o motor aplica o redutor matemático.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Regimes de redução (30%, 60% e alíquota zero)</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      IBS e CBS compartilham a mesma base de cálculo e as mesmas faixas nacionais de redução (30% para profissões regulamentadas, 60% para saúde/educação/alimentos específicos e alíquota zero para Cesta Básica Nacional), sem variações por estado. No sistema, o mapeamento é feito via <code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">cClassTrib</code> + NCM/NBS.
     </p>
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Cashback automático: o CPF do cidadão como gatilho</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A operacionalização da devolução de tributos ao consumidor de baixa renda exige a captura sistemática do CPF no momento da compra. Sem esta identificação, os órgãos do governo não conseguem quantificar e creditar a devolução.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Cashback automático: o CPF como gatilho</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      A devolução personalizada de tributos a famílias de baixa renda cadastradas no CadÚnico depende da identificação do CPF no documento fiscal (especialmente energia, água, gás e consumo essencial).
     </p>
     <div class="callout-orange">
-      A interface do caixa de vendas deve validar a consistência do CPF antes de autorizar o envio do documento fiscal. A ausência desse fluxo impossibilita o cumprimento da devolução social obrigatória prevista na reforma.
+      Os sistemas de PDV e faturamento B2C devem validar a consistência do CPF informado e transmiti-lo corretamente no XML para que a devolução social seja processada automaticamente pelo fisco.
     </div>
   </section>
 

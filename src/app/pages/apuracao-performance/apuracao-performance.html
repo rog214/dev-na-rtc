@@ -1,0 +1,221 @@
+<div class="prose-page">
+
+  <header class="page-heading space-y-3">
+    <span class="section-label text-teal-700 dark:text-teal-400">05 · Apuração &amp; Integração</span>
+    <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white leading-tight">
+      Apuração Assistida na Prática
+    </h1>
+    <p class="text-base text-stone-600 dark:text-slate-400 leading-relaxed">
+      Entenda como funciona o novo modelo em que o próprio governo pré-preenche os impostos a partir das notas e pagamentos — e o que muda na arquitetura do seu backend, banco de dados e frontend.
+    </p>
+  </header>
+
+  <section class="space-y-5">
+    <div>
+      <span class="section-label text-teal-700 dark:text-teal-400">O Novo Modelo</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">De "Declarar do Zero" para "Conciliar"</h2>
+    </div>
+
+    <div class="space-y-4 text-stone-600 dark:text-slate-300 leading-relaxed">
+      <p>
+        No modelo tradicional (SPED Fiscal e EFD-Contribuições), cada empresa calculava seus tributos internamente, montava arquivos gigantes no fim do mês e enviava ao fisco. Divergências só apareciam meses ou anos depois.
+      </p>
+      <p>
+        Com a Reforma Tributária, nasce a <strong class="text-stone-900 dark:text-white">Apuração Assistida</strong>: como todos os documentos fiscais eletrônicos (NF-e, NFS-e, NFC-e, CT-e) já trafegam pelos servidores públicos, a Receita Federal (CBS) e o Comitê Gestor (IBS) passam a calcular e apresentar a apuração quase em tempo real.
+      </p>
+    </div>
+
+    <div class="callout-blue">
+      <strong>O que muda para o desenvolvedor?</strong> Seu sistema deixa de ser apenas um "gerador de arquivo texto no fim do mês" e passa a ser um <strong>integrador contínuo</strong>: consome APIs oficiais, cruza com o banco interno, aponta diferenças e automatiza o fechamento.
+    </div>
+  </section>
+
+  <section class="space-y-5">
+    <div>
+      <span class="section-label text-teal-700 dark:text-teal-400">Fluxo Ponta a Ponta</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">Ciclo de Vida de uma Operação na RTC</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      @for (etapa of etapasCiclo; track etapa.numero) {
+        <div class="p-4 rounded-xl bg-white dark:bg-[#12161b] border border-stone-200 dark:border-slate-800 space-y-1.5">
+          <span class="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">ETAPA {{ etapa.numero }}</span>
+          <h3 class="font-display font-semibold text-stone-900 dark:text-white">{{ etapa.titulo }}</h3>
+          <p class="text-sm text-stone-600 dark:text-slate-400 leading-relaxed">{{ etapa.resumo }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <hr class="border-stone-200 dark:border-slate-800" />
+
+  <section class="space-y-5">
+    <div>
+      <span class="section-label text-amber-600 dark:text-amber-400">Regra de Ouro</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">Não-Cumulatividade Plena &amp; Vínculo com o Pagamento</h2>
+    </div>
+
+    <div class="space-y-4 text-stone-600 dark:text-slate-300 leading-relaxed">
+      <p>
+        Uma das maiores mudanças conceituais da reforma é a <strong class="text-stone-900 dark:text-white">não-cumulatividade plena</strong>: praticamente toda aquisição usada na atividade da empresa gera crédito de IBS e CBS — acabando com discussões intermináveis sobre o que é "insumo".
+      </p>
+      <p>
+        Porém, há uma trava arquitetural crucial: <strong class="text-stone-900 dark:text-white">o crédito só nasce quando o imposto da etapa anterior é efetivamente extinto (pago)</strong>, seja via Split Payment no momento do pagamento ou por recolhimento do fornecedor.
+      </p>
+    </div>
+
+    <div class="callout-amber">
+      <strong>Impacto no modelo de dados:</strong> o módulo fiscal e o módulo financeiro (contas a pagar/receber) deixam de viver isolados. Seu banco precisa rastrear o status do crédito por documento: <code class="text-xs font-mono">pendente_pagamento</code> → <code class="text-xs font-mono">credito_confirmado</code> → <code class="text-xs font-mono">apropriado</code>.
+    </div>
+  </section>
+
+  <hr class="border-stone-200 dark:border-slate-800" />
+
+  <section class="space-y-5">
+    <div>
+      <span class="section-label text-teal-700 dark:text-teal-400">Conciliação Fiscal</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">Principais Divergências que o Sistema Deve Tratar</h2>
+    </div>
+
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      Ao cruzar a posição oficial retornada pelas APIs governamentais com os documentos gravados no seu ERP, quatro cenários aparecem com frequência e precisam de tratamento explícito:
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#12161b]">
+      <table class="w-full text-left text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/60 text-xs font-mono uppercase tracking-wider text-stone-500 dark:text-slate-400">
+            <th class="px-4 py-3">Cenário</th>
+            <th class="px-4 py-3">Causa Comum</th>
+            <th class="px-4 py-3">Como o Sistema Deve Agir</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200/80 dark:divide-slate-800/80">
+          @for (div of divergencias; track div.cenario) {
+            <tr class="hover:bg-stone-50/70 dark:hover:bg-slate-800/30 transition-colors">
+              <td class="px-4 py-3 font-medium text-stone-900 dark:text-slate-100">{{ div.cenario }}</td>
+              <td class="px-4 py-3 text-stone-600 dark:text-slate-400">{{ div.causaComum }}</td>
+              <td class="px-4 py-3 text-stone-700 dark:text-slate-300">{{ div.acaoSistema }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="section-label text-teal-700 dark:text-teal-400">Boas Práticas de Backend</span>
+        <h2 class="text-xl font-bold text-stone-900 dark:text-white">Padrões Essenciais de Arquitetura</h2>
+      </div>
+      <div class="inline-flex p-1 rounded-lg bg-stone-200/70 dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+        <button type="button"
+                (click)="selecionarAba('webhook')"
+                class="px-3 py-1 rounded-md text-xs font-mono transition-colors"
+                [class]="abaPadrao() === 'webhook' ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold shadow-sm' : 'text-stone-600 dark:text-slate-400'">
+          Backend · C# (.NET)
+        </button>
+        <button type="button"
+                (click)="selecionarAba('conciliacao')"
+                class="px-3 py-1 rounded-md text-xs font-mono transition-colors"
+                [class]="abaPadrao() === 'conciliacao' ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-semibold shadow-sm' : 'text-stone-600 dark:text-slate-400'">
+          Banco · SQL
+        </button>
+      </div>
+    </div>
+
+    @if (abaPadrao() === 'webhook') {
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+          </div>
+          <span class="text-xs font-mono text-slate-400">WebhookApuracaoEndpoint.cs</span>
+        </div>
+        <pre class="code-block-pre"><code>// 1. Garanta idempotência por IdEvento para ignorar reenvios duplicados
+// 2. Registre o hash SHA-256 do payload bruto para trilha de auditoria
+// 3. Responda 202 Accepted rápido e processe a conciliação em fila/worker
+app.MapPost("/api/webhooks/apuracao", async (
+    EventoApuracaoDto evento,
+    IApuracaoRepository repo,
+    IFilaConciliacao fila,
+    CancellationToken ct) =&gt;
+&#123;
+    if (await repo.EventoJaProcessadoAsync(evento.IdEvento, ct))
+        return Results.Ok(new &#123; ignorado = true &#125;);
+
+    var hashSha256 = HashHelper.CalcularSha256(evento.PayloadBruto);
+    await repo.RegistrarAuditoriaAsync(evento.IdEvento, hashSha256, ct);
+    await fila.EnfileirarAsync(evento, ct);
+
+    return Results.Accepted();
+&#125;);</code></pre>
+      </div>
+    } @else {
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+          </div>
+          <span class="text-xs font-mono text-slate-400">conciliacao_apuracao.sql</span>
+        </div>
+        <pre class="code-block-pre"><code>-- Conciliação baseada em conjunto (set-based) direto no banco,
+-- evitando loops N+1 na aplicação ao cruzar milhares de documentos
+INSERT INTO divergencias_apuracao (competencia, chave_acesso, tipo_divergencia, valor_diff)
+SELECT
+    g.competencia,
+    g.chave_acesso,
+    CASE
+        WHEN e.chave_acesso IS NULL           THEN 'AUSENTE_NO_ERP'
+        WHEN g.status_extincao &lt;&gt; 'EXTINTO'   THEN 'CREDITO_PENDENTE_PAGAMENTO'
+        WHEN g.valor_ibs_cbs &lt;&gt; e.valor_ibs_cbs THEN 'VALOR_DIVERGENTE'
+    END AS tipo_divergencia,
+    COALESCE(g.valor_ibs_cbs, 0) - COALESCE(e.valor_ibs_cbs, 0) AS valor_diff
+FROM staging_apuracao_governo g
+LEFT JOIN documentos_fiscais_erp e
+       ON e.chave_acesso = g.chave_acesso
+WHERE g.competencia = :competencia
+  AND (
+       e.chave_acesso IS NULL
+    OR g.status_extincao &lt;&gt; 'EXTINTO'
+    OR g.valor_ibs_cbs &lt;&gt; e.valor_ibs_cbs
+  );</code></pre>
+      </div>
+    }
+  </section>
+
+  <hr class="border-stone-200 dark:border-slate-800" />
+
+  <section class="space-y-4">
+    <div>
+      <span class="section-label text-emerald-700 dark:text-emerald-400">Checklist Técnico</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">O que Preparar no Seu Sistema Hoje</h2>
+    </div>
+
+    <div class="space-y-2.5">
+      @for (check of checklistDevs; track check.area) {
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#12161b] border border-stone-200 dark:border-slate-800">
+          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 shrink-0 mt-0.5">
+            {{ check.area }}
+          </span>
+          <p class="text-sm text-stone-600 dark:text-slate-300 leading-relaxed">{{ check.item }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 dark:border-slate-800">
+    <a routerLink="/split-payment" class="text-sm font-medium text-stone-600 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
+      ← Split Payment
+    </a>
+    <a routerLink="/leis-complementares" class="text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline">
+      Próximo: Leis Complementares →
+    </a>
+  </div>
+
+</div>

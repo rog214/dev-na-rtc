@@ -5,61 +5,99 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 118, 110, 0.28) transparent;
+  }
+
+  html.dark {
+    scrollbar-color: rgba(94, 234, 212, 0.25) transparent;
   }
 
   body {
-    @apply bg-gray-50 dark:bg-slate-950 text-gray-900 dark:text-slate-100 antialiased;
+    @apply bg-[#f7f7f4] dark:bg-[#0b0e11] text-stone-900 dark:text-slate-100 antialiased font-sans;
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
 
-  ::selection {
-    @apply bg-blue-100 dark:bg-blue-900/60 text-blue-900 dark:text-blue-100;
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
   }
 
-  code {
+  ::selection {
+    @apply bg-teal-100 dark:bg-teal-900/50 text-teal-950 dark:text-teal-100;
+  }
+
+  code, pre {
     @apply font-mono;
   }
 }
 
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 118, 110, 0.26);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(15, 118, 110, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(94, 234, 212, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(94, 234, 212, 0.45);
+}
+
 @layer utilities {
   .prose-page {
-    @apply max-w-3xl mx-auto px-6 py-12 space-y-14;
+    @apply max-w-3xl mx-auto px-5 sm:px-6 py-12 space-y-14;
   }
 
   .page-heading {
-    @apply border-b border-gray-200 dark:border-slate-800 pb-6 mb-2;
+    @apply border-b border-stone-200 dark:border-slate-800/80 pb-6 mb-2;
   }
 
   .section-label {
-    @apply text-xs font-mono uppercase tracking-widest mb-2 inline-block;
+    @apply text-[11px] font-mono font-medium uppercase tracking-[0.14em] mb-2 inline-block;
   }
 
   .callout {
-    @apply border-l-2 pl-4 py-3 rounded-r-lg text-sm leading-relaxed;
+    @apply border-l-2 pl-4 py-3.5 pr-4 rounded-r-xl text-sm leading-relaxed;
   }
 
   .callout-amber {
-    @apply callout border-amber-400 bg-amber-50 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200;
+    @apply callout border-amber-500 bg-amber-50/80 dark:bg-amber-950/25 text-amber-950 dark:text-amber-200;
   }
 
   .callout-red {
-    @apply callout border-red-400 bg-red-50 dark:bg-red-950/20 text-red-900 dark:text-red-200;
+    @apply callout border-rose-500 bg-rose-50/80 dark:bg-rose-950/25 text-rose-950 dark:text-rose-200;
   }
 
   .callout-blue {
-    @apply callout border-blue-400 bg-blue-50 dark:bg-blue-950/20 text-blue-900 dark:text-blue-200;
+    @apply callout border-teal-600 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/25 text-teal-950 dark:text-teal-100;
   }
 
   .callout-orange {
-    @apply callout border-orange-400 bg-orange-50 dark:bg-orange-950/20 text-orange-900 dark:text-orange-200;
+    @apply callout border-orange-500 bg-orange-50/80 dark:bg-orange-950/25 text-orange-950 dark:text-orange-200;
   }
 
   .code-block {
-    @apply rounded-xl overflow-hidden border border-gray-800 bg-[#0d0d14];
+    @apply rounded-xl overflow-hidden border border-slate-800 bg-[#0d1117] shadow-sm;
   }
 
   .code-block-header {
-    @apply flex items-center gap-3 px-4 py-3 bg-[#13131f] border-b border-gray-800;
+    @apply flex items-center justify-between gap-3 px-4 py-2.5 bg-[#141a22] border-b border-slate-800/90;
   }
 
   .code-block-dots {
@@ -67,22 +105,22 @@
   }
 
   .code-block-pre {
-    @apply p-5 text-sm font-mono overflow-x-auto text-gray-300 leading-relaxed;
+    @apply p-4 sm:p-5 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed;
   }
 
   .nav-card {
-    @apply block p-5 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-sm transition-all duration-200;
+    @apply block p-5 bg-white dark:bg-[#12161b] rounded-xl border border-stone-200/90 dark:border-slate-800/90 hover:border-teal-500/60 dark:hover:border-teal-400/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200;
   }
 
   .nav-card-label {
-    @apply text-xs font-mono text-gray-400 dark:text-slate-500 mb-2;
+    @apply text-[11px] font-mono uppercase tracking-wider text-stone-400 dark:text-slate-500 mb-2;
   }
 
   .nav-card-title {
-    @apply font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1;
+    @apply font-display font-semibold text-stone-900 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors mb-1.5;
   }
 
   .nav-card-desc {
-    @apply text-sm text-gray-500 dark:text-slate-400;
+    @apply text-sm text-stone-500 dark:text-slate-400 leading-relaxed;
   }
 }

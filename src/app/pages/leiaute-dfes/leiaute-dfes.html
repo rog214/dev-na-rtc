@@ -1,105 +1,116 @@
 <div class="prose-page">
 
   <div class="page-heading">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Leiaute dos Documentos Fiscais Eletrônicos</h2>
-    <p class="text-gray-500 dark:text-slate-400">
-      Como o XML das notas fiscais muda no período híbrido, detalhando a estrutura do DTO, os novos grupos de imposto e a inclusão do Split Payment na tag &lt;pag&gt;.
+    <span class="section-label text-teal-700 dark:text-teal-400">03 · NT 2025.002-RTC (v1.53)</span>
+    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mb-1">Leiaute dos Documentos Fiscais Eletrônicos</h2>
+    <p class="text-stone-500 dark:text-slate-400">
+      Como o XML da NF-e / NFC-e muda no período híbrido com o Grupo UB (&lt;IBSCBS&gt;), o schema <code class="text-xs font-mono">DFeTiposBasicos_v1.00.xsd</code> e as regras de 2026 da RFB e do CG-IBS.
     </p>
   </div>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">O período híbrido (2026 a 2032)</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A legislação da Reforma Tributária estabelece uma transição na qual os dois regimes coexistem no mesmo documento fiscal. Uma NF-e emitida durante esse período precisa carregar simultaneamente os grupos de ICMS, PIS e COFINS junto com os novos grupos de IBS, CBS e Imposto Seletivo.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">O período híbrido (2026 a 2032)</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      A legislação da Reforma Tributária (EC 132/2023 e LC 214/2025) estabelece uma transição na qual os dois regimes coexistem no mesmo documento fiscal. Uma NF-e emitida durante esse período carrega simultaneamente os grupos legados (ICMS, PIS e COFINS) junto com os novos grupos do IVA Dual (<code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;IBSCBS&gt;</code>) e, a partir de 2027, o Imposto Seletivo (<code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;IS&gt;</code>).
     </p>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A estrutura oficial do ENCAT separa os tributos em nós distintos no item, isolando a tag
-      <code class="bg-gray-100 dark:bg-slate-900 text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded text-sm">legado</code> da tag
-      <code class="bg-gray-100 dark:bg-slate-900 text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded text-sm">iva</code>.
-      Desse modo, os sistemas legados não são impactados e a estrutura do IVA Dual fica contida em seu próprio grupo de tags.
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      A <strong class="text-stone-900 dark:text-white">Nota Técnica 2025.002-RTC</strong> (ENCAT / RFB / CG-IBS) padronizou os tipos básicos no arquivo <code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">DFeTiposBasicos_v1.00.xsd</code>, reutilizado nos demais DF-es (NF-e, NFC-e, CT-e, NFCom).
     </p>
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Exemplo de JSON/XML</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      O visualizador abaixo mostra a estrutura completa de uma nota no período de transição. Os valores de IBS (0,1%) e CBS (0,9%) são correspondentes à fase de testes do sandbox iniciada em 2026.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Visão em Árvore (DTO Híbrido)</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      O visualizador abaixo ilustra como um DTO interno de ERP pode separar os nós legados dos dados do IVA Dual durante o ano-teste de 2026 (0,1% IBS e 0,9% CBS).
     </p>
 
-    <div class="border border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/20 px-4 py-2.5 rounded-lg text-sm text-amber-800 dark:text-amber-200">
-      Alíquotas de teste aplicadas no sandbox, conforme as diretrizes do regulamento da reforma. As definitivas serão fixadas em Resolução do Senado.
+    <div class="callout-amber">
+      <strong>Alíquotas de teste (2026):</strong> os percentuais de 0,1% (IBS) e 0,9% (CBS) têm caráter operacional e são <strong>dispensados de recolhimento efetivo</strong> para contribuintes do regime regular que cumprirem as obrigações acessórias. As alíquotas de referência serão fixadas por Resolução do Senado.
     </div>
 
     <app-json-crack-visualizer [dados]="exemploDocumentoHibrido"></app-json-crack-visualizer>
-    <div class="mt-2 text-center text-xs text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-slate-900/50 py-2 rounded-lg border border-gray-200 dark:border-slate-800 shadow-sm inline-block w-full">
+    <div class="mt-2 text-center text-xs text-stone-500 dark:text-slate-400 bg-stone-100 dark:bg-slate-900/50 py-2 rounded-lg border border-stone-200 dark:border-slate-800 shadow-sm inline-block w-full">
       💡 <strong>Dica de uso:</strong> Role o <em>scroll</em> do mouse dentro da área acima para aplicar zoom ou clique e arraste para explorar a árvore de dados.
     </div>
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Grupos de XML no nível do item</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      Os novos tributos entram no grupo <code class="bg-gray-100 dark:bg-slate-900 px-1.5 py-0.5 rounded text-sm">&lt;imposto&gt;</code> do item. De acordo com as notas técnicas de 2025/2026, a base de cálculo do IBS e da CBS já inclui o valor do Imposto Seletivo quando este incidir.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Grupo UB (&lt;IBSCBS&gt;) e &lt;IS&gt; no XML — NT 2025.002-RTC</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      No XML oficial da NF-e (<code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;det&gt;&lt;imposto&gt;</code>), IBS e CBS são unificados dentro do <strong class="text-stone-900 dark:text-white">Grupo UB (&lt;IBSCBS&gt;)</strong>, governado pela combinação obrigatória de <code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;CST&gt;</code> + <code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;cClassTrib&gt;</code>, com a fatia do IBS segregada entre Estado (<code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;gIBSUF&gt;</code>) e Município (<code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs">&lt;gIBSMun&gt;</code>):
     </p>
 
-    <pre class="bg-slate-950 border border-slate-800 text-blue-200 p-5 rounded-xl overflow-x-auto text-sm font-mono leading-relaxed"><code>&lt;imposto&gt;
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dots">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+        </div>
+        <span class="text-xs font-mono text-slate-400">nfe_grupo_ub_nt2025_002.xml</span>
+      </div>
+      <pre class="code-block-pre"><code>&lt;imposto&gt;
+  &lt;!-- Imposto Seletivo (vigência a partir de 2027) --&gt;
   &lt;IS&gt;
-    &lt;cstIS&gt;00&lt;/cstIS&gt;
+    &lt;CSTIS&gt;000&lt;/CSTIS&gt;
+    &lt;cClassTribIS&gt;000001&lt;/cClassTribIS&gt;
     &lt;vBCIS&gt;100.00&lt;/vBCIS&gt;
     &lt;pIS&gt;5.00&lt;/pIS&gt;
     &lt;vIS&gt;5.00&lt;/vIS&gt;
   &lt;/IS&gt;
-  &lt;IBS&gt;
-    &lt;cstIBS&gt;00&lt;/cstIBS&gt;
-    &lt;vBCIBS&gt;105.00&lt;/vBCIBS&gt;
-    &lt;pIBS&gt;0.10&lt;/pIBS&gt;
-    &lt;vIBS&gt;0.11&lt;/vIBS&gt;
-  &lt;/IBS&gt;
-  &lt;CBS&gt;
-    &lt;cstCBS&gt;00&lt;/cstCBS&gt;
-    &lt;vBCCBS&gt;105.00&lt;/vBCCBS&gt;
-    &lt;pCBS&gt;0.90&lt;/pCBS&gt;
-    &lt;vCBS&gt;0.95&lt;/vCBS&gt;
-  &lt;/CBS&gt;
+
+  &lt;!-- Grupo UB: IBS (UF + Município) e CBS --&gt;
+  &lt;IBSCBS&gt;
+    &lt;CST&gt;000&lt;/CST&gt;
+    &lt;cClassTrib&gt;000001&lt;/cClassTrib&gt;
+    &lt;gIBSCBS&gt;
+      &lt;vBC&gt;105.00&lt;/vBC&gt;
+      &lt;gIBSUF&gt;
+        &lt;pIBSUF&gt;0.10&lt;/pIBSUF&gt;
+        &lt;vIBSUF&gt;0.11&lt;/vIBSUF&gt;
+      &lt;/gIBSUF&gt;
+      &lt;gIBSMun&gt;
+        &lt;pIBSMun&gt;0.00&lt;/pIBSMun&gt;
+        &lt;vIBSMun&gt;0.00&lt;/vIBSMun&gt;
+      &lt;/gIBSMun&gt;
+      &lt;gCBS&gt;
+        &lt;pCBS&gt;0.90&lt;/pCBS&gt;
+        &lt;vCBS&gt;0.95&lt;/vCBS&gt;
+      &lt;/gCBS&gt;
+    &lt;/gIBSCBS&gt;
+  &lt;/IBSCBS&gt;
 &lt;/imposto&gt;</code></pre>
+    </div>
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Split Payment no grupo &lt;pag&gt;</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      O grupo de pagamento desempenha papel estratégico. É nele que o processador financeiro localiza o detalhamento necessário para reter e repassar o IBS e a CBS automaticamente no momento da liquidação bancária.
-    </p>
-
-    <pre class="bg-slate-950 border border-slate-800 text-blue-200 p-5 rounded-xl overflow-x-auto text-sm font-mono leading-relaxed"><code>&lt;pag&gt;
-  &lt;detPag&gt;
-    &lt;tPag&gt;17&lt;/tPag&gt;
-    &lt;vPag&gt;106.06&lt;/vPag&gt;
-    &lt;split&gt;
-      &lt;CNPJGoverno&gt;00000000000191&lt;/CNPJGoverno&gt;
-      &lt;vSplitIBS&gt;0.11&lt;/vSplitIBS&gt;
-      &lt;vSplitCBS&gt;0.95&lt;/vSplitCBS&gt;
-    &lt;/split&gt;
-  &lt;/detPag&gt;
-&lt;/pag&gt;</code></pre>
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Atualizações de 2026: NT 2025.002 (v1.50–v1.53) e Atos Conjuntos</h3>
+    <div class="space-y-3 text-sm text-stone-600 dark:text-slate-300 leading-relaxed">
+      <p>
+        Ao longo de 2026, a NT 2025.002 recebeu diversas revisões incrementais (série <strong class="text-stone-900 dark:text-white">1.50 a 1.53</strong>) acompanhadas de <strong class="text-stone-900 dark:text-white">Atos Técnicos Conjuntos RFB/CG-IBS</strong>:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          <strong class="text-stone-900 dark:text-white">Devoluções e referenciamento (<code class="text-xs">DFeReferenciado</code>):</strong> regras como <code class="text-xs">VC02-14</code> e <code class="text-xs">VC02-50</code> (v1.51/1.52) detalharam o referenciamento obrigatório de notas e itens de saída em operações de devolução.
+        </li>
+        <li>
+          <strong class="text-stone-900 dark:text-white">Monofasia e regimes específicos:</strong> a v1.50 reformulou o grupo monofásico de combustíveis (<em>ad rem</em> vs. <em>ad valorem</em>), compras governamentais e áreas incentivadas (ZFM).
+        </li>
+        <li>
+          <strong class="text-stone-900 dark:text-white">Flexibilização controlada de rejeições:</strong> Atos Técnicos Conjuntos ajustaram o cronograma de travas estritas de rejeição durante o ano-teste para evitar paralisação operacional enquanto ERPs concluem a adequação aos schemas.
+        </li>
+        <li>
+          <strong class="text-stone-900 dark:text-white">Vínculo com o Split Payment:</strong> o recolhimento segregado não depende de uma tag manual <code class="text-xs">&lt;split&gt;</code> com CNPJ do governo dentro de <code class="text-xs">&lt;detPag&gt;</code>; a vinculação ocorre entre o meio de pagamento (PSP/banco) e a <strong class="text-stone-900 dark:text-white">chave de acesso do DF-e</strong> na plataforma de apuração.
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Serviços com NFS-e de Padrão Nacional</h3>
-    <p class="text-gray-600 dark:text-slate-300 leading-relaxed">
-      A antiga diversidade de layouts de notas de serviço municipais é eliminada. Com a unificação da reforma, as prestações de serviços passam a seguir o mesmo leiaute nacional simplificado para cálculo e escrituração do IVA.
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Serviços com NFS-e de Padrão Nacional</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      Para prestações de serviços, a reforma impulsiona a adoção do leiaute da <strong class="text-stone-900 dark:text-white">NFS-e Padrão Nacional</strong> com os campos do IBS/CBS padronizados, reduzindo a fragmentação entre milhares de webservices municipais e alimentando diretamente a Apuração Assistida.
     </p>
-
-    <pre class="bg-slate-950 border border-slate-800 text-purple-200 p-5 rounded-xl overflow-x-auto text-sm font-mono leading-relaxed"><code>&lt;Servico&gt;
-  &lt;Valores&gt;
-    &lt;ValorServicos&gt;500.00&lt;/ValorServicos&gt;
-    &lt;BaseCalculo&gt;500.00&lt;/BaseCalculo&gt;
-    &lt;AliquotaIBS&gt;0.10&lt;/AliquotaIBS&gt;
-    &lt;AliquotaCBS&gt;0.90&lt;/AliquotaCBS&gt;
-    &lt;ValorIBS&gt;0.50&lt;/ValorIBS&gt;
-    &lt;ValorCBS&gt;4.50&lt;/ValorCBS&gt;
-  &lt;/Valores&gt;
-  &lt;Discriminacao&gt;Desenvolvimento de Software, integração com a API do IVA-Dual&lt;/Discriminacao&gt;
-&lt;/Servico&gt;</code></pre>
   </section>
 
 </div>

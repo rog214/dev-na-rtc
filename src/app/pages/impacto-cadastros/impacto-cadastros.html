@@ -41,6 +41,16 @@
     </p>
   </section>
 
+  <section class="space-y-4">
+    <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Produtos e Serviços: o papel central do cClassTrib, NCM e NBS</h3>
+    <p class="text-stone-600 dark:text-slate-300 leading-relaxed">
+      Na NT 2025.002-RTC, o campo <code class="bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs font-mono">cClassTrib</code> (Código de Classificação Tributária) passa a ser o eixo do cadastro fiscal de itens. Associado ao <strong class="text-stone-900 dark:text-white">NCM</strong> (mercadorias) ou à <strong class="text-stone-900 dark:text-white">NBS</strong> (serviços), ele define automaticamente no XML qual CST aplicar, se há redução de alíquota (30%, 60%, alíquota zero), diferimento ou incidência de Imposto Seletivo.
+    </p>
+    <div class="callout-blue">
+      <strong>Boa prática de modelagem:</strong> mantenha uma tabela parametrizável de vigência (<code class="text-xs font-mono">cClassTrib</code> + <code class="text-xs font-mono">CST</code> + data início/fim) separada da tabela de produtos, já que a Receita Federal e o CG-IBS publicam atualizações periódicas na tabela oficial de classificação tributária.
+    </div>
+  </section>
+
   <section class="space-y-5">
     <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Período híbrido: manutenção das colunas legadas</h3>
 

@@ -14,37 +14,44 @@ export class HomeComponent {
   readonly cards = [
     {
       rota: 'impacto-cadastros',
-      label: 'Cadastros',
+      label: '01 · Cadastros',
       titulo: 'Impacto nos Cadastros',
       descricao: 'Como modelar emitentes, clientes e produtos para o regime híbrido.',
       destaque: false
     },
     {
       rota: 'calculos',
-      label: 'Cálculos',
+      label: '02 · Cálculos',
       titulo: 'Motor de Cálculo "Por Fora"',
       descricao: 'Arredondamento item a item, descontos incondicionais e Split Payment no DTO.',
       destaque: false
     },
     {
       rota: 'leiaute-dfes',
-      label: 'Leiautes DF-e',
+      label: '03 · Leiautes DF-e',
       titulo: 'NF-e no Período Híbrido',
-      descricao: 'DTO bivalente com tributos legados e IVA-Dual no mesmo XML.',
+      descricao: 'DTO bivalente com tributos legados e IVA Dual no mesmo XML.',
       destaque: false
     },
     {
       rota: 'split-payment',
-      label: 'Split Payment',
+      label: '04 · Split Payment',
       titulo: 'Retenção em Tempo Real',
       descricao: 'Como IBS e CBS são retidos direto no gateway antes de chegar ao lojista.',
       destaque: false
     },
     {
+      rota: 'apuracao-performance',
+      label: '05 · Apuração Assistida',
+      titulo: 'Apuração Assistida & Conciliação',
+      descricao: 'Como funciona a apuração pré-preenchida, créditos vinculados ao pagamento, webhooks idempotentes e checklist técnico.',
+      destaque: true
+    },
+    {
       rota: 'leis-complementares',
-      label: 'Leis Complementares',
-      titulo: 'LC 214/2023 na Prática',
-      descricao: 'Cronograma, regimes de redução (30%, 60%, isenção) e cashback automático.',
+      label: '06 · Legislação',
+      titulo: 'LC 214/2025 na Prática',
+      descricao: 'Cronograma de transição, regimes de redução (30%, 60%, isenção) e cashback automático.',
       destaque: true
     }
   ];
